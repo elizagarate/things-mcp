@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.7.4-fork - 2026-05-10
+
+Forked from [hald/things-mcp v0.7.3](https://github.com/hald/things-mcp) by [@elizagarate](https://github.com/elizagarate).
+
+### Security hardening
+
+- **Remove osascript shell interpolation**: Replaced the `osascript` + `do shell script` execution path in `execute_url()` with a direct `subprocess.run(['open', '-g', url])` call. The previous implementation interpolated the URL string inside a shell command via f-string, creating a potential command injection vector. The new implementation passes the URL as an argument list to `subprocess.run`, eliminating shell interpretation entirely.
+- **Add URL scheme validation**: Added a guard in `execute_url()` that validates the URL starts with `things:///` before execution. This prevents the function from being used to open arbitrary URLs (`http://`, `file://`, etc.) or execute unintended commands, even in prompt injection scenarios.
+
+### No functional changes
+
+All MCP tools, parameters, and behavior remain identical to upstream v0.7.3.
+
+---
+
 ## v0.7.3 - 2026-02-13
 
 - **Someday Project Filtering**: Tasks belonging to Someday projects are now filtered out of Today, Upcoming, and Anytime views, matching Things UI behavior. The Someday view also includes tasks from Someday projects that Things.py reports as Anytime. Handles both direct project membership and tasks under headings in Someday projects.
